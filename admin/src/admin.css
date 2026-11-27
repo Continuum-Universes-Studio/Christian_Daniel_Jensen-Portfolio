@@ -1,0 +1,115 @@
+:root {
+  color: #e8eefc;
+  background: #070b14;
+  font-family: Outfit, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 420px at 10% 0%, rgba(37, 99, 235, 0.22), transparent 60%),
+    #070b14;
+}
+
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a { color: #93c5fd; }
+
+.desk, .sign-in {
+  width: min(920px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.sign-in {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.sheet, .editor, .bar, .row {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.sheet, .editor { padding: 1.3rem; }
+
+.sheet { width: min(420px, 100%); }
+
+.sheet h1, .bar h1, .editor h1 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.bar p, .notice { color: #9aa8c7; }
+
+.sections, .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+}
+
+.sections a, button, .quiet {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.8);
+  color: #e8eefc;
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sections a.active, button[type="submit"] {
+  background: #1d4ed8;
+  border-color: transparent;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.8rem 0;
+}
+
+input, textarea {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.72);
+  padding: 0.7rem 0.8rem;
+}
+
+textarea { min-height: 22rem; resize: vertical; }
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.6rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.row small, .error { color: #fca5a5; }
+
+.row span { color: #9aa8c7; }
+
+.danger { color: #fecaca; border-color: rgba(248, 113, 113, 0.4); }

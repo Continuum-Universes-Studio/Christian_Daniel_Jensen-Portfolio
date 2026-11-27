@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/assets/logo.png" />
+    <title>Christian Daniel Jensen — One Mind, many universes, unlimited creativity!</title>
+    <meta
+      name="description"
+      content="Creative Universes Architect | Game Developer | Full Stack Web Developer | 3D Artist | Author | Sound Designer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=universe60" />
+  </head>
+  <body>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <div class="nebula" aria-hidden="true"></div>
+    <div class="cosmic-haze" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Christian Daniel Jensen</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">about</a>
+        <a href="#projects">projects</a>
+        <a href="#experience">experience</a>
+        <a href="#contact">contact</a>
+      </nav>
+
+      <div class="socials">
+        <a
+          class="icon-link"
+          href="https://linktr.ee/cdjensen94"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Linktree"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 8h16M12 4v16M8 12h8" stroke-linecap="round" />
+          </svg>
+        </a>
+        <a
+          class="icon-link"
+          href="https://github.com/Continuum-Universes-Studio"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.8c.85 0 1.7.12 2.5.34 1.9-1.32 2.74-1.05 2.74-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.8 0 .27.18.59.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"
+            />
+          </svg>
+        </a>
+        <a
+          class="icon-link"
+          href="https://continuum-universes.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Continuum Universes"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="8" />
+            <path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16" stroke-linecap="round" />
+          </svg>
+        </a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <div class="mobile-nav" hidden>
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#experience">experience</a>
+      <a href="#contact">contact</a>
+      <a href="https://linktr.ee/cdjensen94" target="_blank" rel="noopener noreferrer">linktree</a>
+    </div>
+
+    <main id="top">
+      <section class="hero-universe">
+        <div class="heaven-quote">
+          <p class="heaven-label">From the Continuum</p>
+          <blockquote>
+            “Not all stories are meant to be scientific or realistic. Many are meant to be
+            grand-scale fantasies, flavored and seasoned with science and reality.”
+          </blockquote>
+          <cite>— Christian Daniel Jensen</cite>
+          <p class="heaven-sub">Man of Many Hats</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View projects →</a>
+            <a class="btn btn-secondary" href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <div class="solar-stage">
+          <div class="solar-system" aria-label="Christian Daniel Jensen among the heavens">
+            <div class="sun-wrap">
+              <div class="sun-corona" aria-hidden="true"></div>
+              <div class="sun-flare sun-flare-a" aria-hidden="true"></div>
+              <div class="sun-flare sun-flare-b" aria-hidden="true"></div>
+              <div
+                class="sun-star"
+                role="img"
+                aria-label="Christian Daniel Jensen — a presence among the heavens"
+              ></div>
+              <div class="sun-heat" aria-hidden="true"></div>
+              <div class="sun-sheen" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <ul class="orbit-skills" aria-label="Skills">
+            <li>3D Artist</li>
+            <li>Author</li>
+            <li>Game Developer</li>
+            <li>Full Stack Web Developer</li>
+            <li>Sound Designer</li>
+            <li>Creative Universes Architect</li>
+            <li>Amateur Ocarinist</li>
+            <li>Aspiring Flutist</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-head">
+          <h2>Selected projects</h2>
+          <p>Three engines drive the Project.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <h3>The Continuum Wiki</h3>
+              <a
+                class="project-link"
+                href="https://continuum-universes-wiki.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Continuum Wiki"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+            <p>
+              A custom MediaWiki installation closing on its first thousand articles. Its own
+              cosmology, its own divine court, and a canon that plays for keeps.
+            </p>
+            <div class="tags">
+              <span>MediaWiki</span>
+              <span>Worldbuilding</span>
+              <span>Canon</span>
+              <span>Lore</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3>The Continuum CCG</h3>
+              <a
+                class="project-link"
+                href="https://continuum-universes-studio.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Continuum Universes Studio"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+            <p>
+              An original trading card game with its own rules language, full card-set pipeline, in
+              active design and development.
+            </p>
+            <div class="tags">
+              <span>CCG</span>
+              <span>Game Design</span>
+              <span>C#</span>
+              <span>Pipelines</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3>The Jensen Saga trilogy</h3>
+              <a
+                class="project-link"
+                href="https://jensen-saga-studio.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Jensen Saga Studio"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+            <p>Novels in revision: the story the rest of the universe orbits.</p>
+            <div class="tags">
+              <span>Novels</span>
+              <span>Narrative</span>
+              <span>Revision</span>
+              <span>Story</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="section-head">
+          <h2>About Me</h2>
+        </div>
+        <div class="prose">
+          <p>
+            I’m Christian Daniel Jensen, and my life’s work is the Continuum Universes — a vast,
+            interconnected multiverse where stories, games, and lore evolve as one. Every creation I
+            touch — a game mechanic, a novel, a wiki entry, a custom-built system — exists to expand
+            this ever-growing universe.
+          </p>
+          <p>
+            Jensen Saga Studio is my creative empire, built to turn storytelling into experience —
+            through games, immersive lore, and dynamic, evolving universes. All of it hands-on by
+            design: AI tooling accelerates my pipeline; it never authors the canon. I’m early-career
+            in professional web development, but I ship real things: custom MediaWiki installations,
+            self-hosted infrastructure, and homegrown tooling — including custom MCP integrations
+            that automate my card-production pipeline.
+          </p>
+        </div>
+
+        <div class="info-panel">
+          <h3>Project History — Confidential</h3>
+          <p>
+            One of my completed project credits comes from an engagement I won’t name. The work
+            shipped — finished, polished, and real — but the business agreement behind it ended early
+            and unhappily, and we keep the project out of the public record. That’s confidentiality
+            doing its job, not a grudge being aired. What I can say: the engagement sharpened exactly
+            the skills listed on this page, and details about my role and scope are available
+            privately on request.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="road">
+        <div class="section-head">
+          <h2>The Road So Far</h2>
+        </div>
+        <div class="prose">
+          <p>
+            I built Jensen Saga Studio not just as a creative outlet, but as a way forward — out of
+            poverty, out of disability, out of being trapped in a system that doesn’t value creative
+            minds.
+          </p>
+          <p>
+            I’m neurodivergent, and I fight through Bipolar Depression, along with the financial
+            struggles and setbacks that come with it. For years I battled with my health — the named
+            fight and the invisible ones — bouncing between jobs I couldn’t sustain, stuck in a cycle
+            that felt impossible to break.
+          </p>
+          <p>
+            I refuse to stay in survival mode forever. Jensen Saga Studio is my path to
+            self-sufficiency: through my games, my stories, and my worlds, I’m building something that
+            will support me, outlive me, and inspire others who feel just as trapped as I once did.
+            To the other neurodivergent builders out there: you are not broken, and you are not alone.
+            Build anyway. Creativity isn’t just my passion — it’s my lifeline.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="experience">
+        <div class="section-head">
+          <h2>Professional Identity &amp; Skillset</h2>
+          <p>
+            Founder of Jensen Saga Game Studio — Lead Programmer, Full Stack Web Designer, 3D Artist,
+            Head of UI/Modeling Design, Author, and Sound Designer.
+          </p>
+        </div>
+
+        <div class="skill-grid">
+          <article class="skill-card">
+            <h3>Full Stack Web Development</h3>
+            <ul>
+              <li>Custom MediaWiki installations &amp; CMS customization</li>
+              <li>Website development &amp; theme/template work</li>
+              <li>Server-side management, self-hosting, database structuring</li>
+              <li>Custom tooling &amp; automation (MCP integrations, production pipelines)</li>
+              <li>
+                AI assistant engineering: persona design, long-term memory systems, MCP tool
+                integration, self-hosted operation
+              </li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3>Game Development</h3>
+            <ul>
+              <li>Original CCG design: rule systems, card sets, balance passes</li>
+              <li>Unity development &amp; game modding (Skyrim!)</li>
+              <li>Favorite language: C#</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3>3D Art &amp; Design</h3>
+            <ul>
+              <li>Character &amp; environment modeling: Blender, Daz3D, Unreal Engine</li>
+              <li>Concept &amp; UI/UX: GIMP, Inkscape, Affinity</li>
+              <li>Custom 3D assets for games, wikis, and immersive lore projects</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3>Worldbuilding, Narrative &amp; Sound</h3>
+            <ul>
+              <li>Narrative design &amp; lore systems</li>
+              <li>Sound design &amp; music composition</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="fun">
+        <div class="section-head">
+          <h2>Fun Facts &amp; Personal Touches</h2>
+        </div>
+        <ul class="fact-list">
+          <li>Writing since preschool; game dev since 8th grade</li>
+          <li>Open-source advocate — Linux, GIMP, LibreOffice, MediaWiki, and more</li>
+          <li>Hobbies: Unity development, modding games (Skyrim!), ocarina playing, and worldbuilding</li>
+          <li>
+            Philosophy: Creativity is my purpose — born from struggle, refined through passion, shared
+            with the world
+          </li>
+        </ul>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="section-head">
+          <h2>Closing Statement</h2>
+        </div>
+        <div class="prose">
+          <p>
+            My story is far from over. From books to games to entire universes, I’m dedicated to
+            sharing my vision with those who seek adventure beyond the ordinary.
+          </p>
+          <p>
+            I design it, I build it, I ship it — every card, every article, every line of lore passes
+            through my own hands first. My AI collaborators — Anita and Onika among them — keep the
+            production floor moving; the creative chair stays mine. With my crew at my side, and you —
+            my future collaborators and allies — before me, let’s build worlds worth remembering.
+          </p>
+          <p class="easter-egg">
+            🐶 If you actually made it here, send me a message with the 🐶 emoji — I’ll know you read
+            every word.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="https://linktr.ee/cdjensen94" target="_blank" rel="noopener noreferrer"
+            >My Linktree →</a
+          >
+          <a
+            class="btn btn-secondary"
+            href="https://continuum-universes.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Continuum Universes</a
+          >
+          <a
+            class="btn btn-secondary"
+            href="https://discord.gg/mSKFUMVzVM"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Discord Community</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Christian Daniel Jensen</strong>
+        <p>One Mind, many universes, unlimited creativity!</p>
+      </div>
+      <p class="footer-note">Demo restyle for review — content sourced from christian-daniel-jensen.com</p>
+    </footer>
+
+    <script src="script.js?v=universe5"></script>
+  </body>
+</html>
