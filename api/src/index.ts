@@ -92,7 +92,7 @@ app.post("/session", async (c) => {
     httpOnly: true,
     sameSite: "Lax",
     path: "/",
-    secure: false,
+    secure: process.env.COOKIE_SECURE === "true",
     expires: expiresAt,
   });
   return c.json({ username: user.username });
@@ -230,6 +230,7 @@ const routes = new Hono();
 routes.route("/", app);
 routes.route("/api", app);
 
-serve({ fetch: routes.fetch, hostname: "127.0.0.1", port: 3001 }, () => {
-  console.log("API listening on http://127.0.0.1:3001");
+const port = Number(process.env.PORT ?? 3001);
+serve({ fetch: routes.fetch, hostname: "0.0.0.0", port }, () => {
+  console.log(`API listening on port ${port}`);
 });

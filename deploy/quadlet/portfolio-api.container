@@ -1,0 +1,16 @@
+[Unit]
+Description=Portfolio API
+After=portfolio-db.service
+Requires=portfolio-db.service
+
+[Container]
+ContainerName=portfolio-api
+Image=localhost/christian-portfolio-api:latest
+Pod=portfolio.pod
+EnvironmentFile=/etc/secrets.d/christian-portfolio/portfolio.env
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

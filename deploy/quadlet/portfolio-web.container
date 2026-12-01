@@ -1,0 +1,15 @@
+[Unit]
+Description=Portfolio website and reverse proxy
+After=portfolio-api.service
+Requires=portfolio-api.service
+
+[Container]
+ContainerName=portfolio-web
+Image=localhost/christian-portfolio-web:latest
+Pod=portfolio.pod
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

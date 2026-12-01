@@ -1,0 +1,23 @@
+FROM registry.opensuse.org/opensuse/tumbleweed:latest AS build
+RUN zypper --non-interactive refresh \
+    && zypper --non-interactive install --no-recommends nodejs22 npm22 ca-certificates \
+    && zypper clean --all \
+    && ln -s /usr/bin/node22 /usr/local/bin/node \
+    && ln -s /usr/bin/npm22 /usr/local/bin/npm \
+    && ln -s /usr/bin/npx22 /usr/local/bin/npx \
+    && node --version \
+    && npm --version
+WORKDIR /app
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
+FROM registry.opensuse.org/opensuse/tumbleweed:latest
+RUN zypper --non-interactive refresh \
+    && zypper --non-interactive install --no-recommends nginx ca-certificates \
+    && zypper clean --all
+COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]

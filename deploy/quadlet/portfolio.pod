@@ -1,0 +1,7 @@
+[Unit]
+Description=Christian Jensen portfolio pod
+
+[Pod]
+PodName=portfolio
+PublishPort=127.0.0.1:5174:5174
+PublishPort=127.0.0.1:8182:3001

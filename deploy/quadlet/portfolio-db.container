@@ -1,0 +1,17 @@
+[Unit]
+Description=Portfolio PostgreSQL database
+After=portfolio-pod.service
+Requires=portfolio-pod.service
+
+[Container]
+ContainerName=portfolio-db
+Image=docker.io/library/postgres:17-alpine
+Pod=portfolio.pod
+EnvironmentFile=/etc/secrets.d/christian-portfolio/portfolio.env
+Volume=/srv/containers/data/christian-portfolio/postgres:/var/lib/postgresql/data:Z
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
