@@ -48,7 +48,7 @@ function postJson(row: typeof posts.$inferSelect, withBody: boolean) {
     title: row.title,
     excerpt: row.excerpt,
     date: row.publishedOn,
-    html: textToHtml(row.body),
+    html: textToHtml(row.body, true),
     ...(withBody ? { body: row.body } : {}),
   };
 }

@@ -1,3 +1,5 @@
+import sanitizeHtml from "sanitize-html";
+
 export function escapeHtml(value: string) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
@@ -15,7 +17,36 @@ function inline(value: string) {
     .join("");
 }
 
-export function textToHtml(value: string) {
+export function textToHtml(value: string, allowHtml = false) {
+  // Admin-authored blog posts may use HTML. Keep the existing text format for
+  // plain posts, and sanitize markup before it reaches the public renderer.
+  if (allowHtml && /<\/?[a-z][^>]*>/i.test(value)) {
+    return sanitizeHtml(value, {
+      allowedTags: [
+        ...sanitizeHtml.defaults.allowedTags,
+        "figure",
+        "figcaption",
+        "table",
+        "thead",
+        "tbody",
+        "tfoot",
+        "tr",
+        "th",
+        "td",
+      ],
+      allowedAttributes: {
+        a: ["href", "name", "target", "rel"],
+        img: ["src", "alt", "title", "width", "height"],
+        th: ["colspan", "rowspan"],
+        td: ["colspan", "rowspan"],
+      },
+      allowedSchemes: ["http", "https", "mailto"],
+      transformTags: {
+        a: sanitizeHtml.simpleTransform("a", { rel: "noopener noreferrer" }, true),
+      },
+    });
+  }
+
   return value
     .replace(/\r\n/g, "\n")
     .split(/\n\s*\n/)
