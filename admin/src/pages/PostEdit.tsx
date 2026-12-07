@@ -50,9 +50,10 @@ export default function PostEdit() {
       <label>Date<input type="date" value={date} onChange={(event) => setDate(event.target.value)} /></label>
       <label>Excerpt<input value={excerpt} onChange={(event) => setExcerpt(event.target.value)} /></label>
       <label>
-        Body
+        Body (HTML supported)
         <textarea value={body} onChange={(event) => setBody(event.target.value)} />
       </label>
+      <p className="notice">HTML formatting such as headings, links, lists, images, and tables is supported.</p>
       {error ? <p className="error">{error}</p> : null}
       <div className="actions">
         <button type="submit">Save post</button>
