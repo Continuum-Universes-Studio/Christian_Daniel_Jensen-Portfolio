@@ -1,10 +1,10 @@
 FROM registry.opensuse.org/opensuse/tumbleweed:latest AS build
 RUN zypper --non-interactive refresh \
-    && zypper --non-interactive install --no-recommends nodejs22 npm22 ca-certificates \
+    && zypper --non-interactive install --no-recommends nodejs24 npm24 ca-certificates \
     && zypper clean --all \
-    && ln -s /usr/bin/node22 /usr/local/bin/node \
-    && ln -s /usr/bin/npm22 /usr/local/bin/npm \
-    && ln -s /usr/bin/npx22 /usr/local/bin/npx \
+    && ln -s /usr/bin/node24 /usr/local/bin/node \
+    && ln -s /usr/bin/npm24 /usr/local/bin/npm \
+    && ln -s /usr/bin/npx24 /usr/local/bin/npx \
     && node --version \
     && npm --version
 WORKDIR /app
@@ -16,9 +16,9 @@ RUN npx tsc --outDir dist --module NodeNext --moduleResolution NodeNext --target
 
 FROM registry.opensuse.org/opensuse/tumbleweed:latest
 RUN zypper --non-interactive refresh \
-    && zypper --non-interactive install --no-recommends nodejs22 npm22 ca-certificates \
+    && zypper --non-interactive install --no-recommends nodejs24 npm24 ca-certificates \
     && zypper clean --all \
-    && ln -s /usr/bin/node22 /usr/local/bin/node \
+    && ln -s /usr/bin/node24 /usr/local/bin/node \
     && node --version
 ENV NODE_ENV=production PORT=3001
 WORKDIR /app
@@ -27,4 +27,4 @@ RUN npm ci --omit=dev && npm cache clean --force
 COPY --from=build /app/dist ./dist
 USER 10001:10001
 EXPOSE 3001
-CMD ["node", "dist/index.js"]
+CMD ["/bin/sh", "-c", "node dist/setup.js && node dist/index.js"]

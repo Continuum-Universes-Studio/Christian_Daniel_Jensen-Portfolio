@@ -1,11 +1,11 @@
 [Unit]
-Description=Portfolio website and reverse proxy
+Description=Portfolio frontend
 After=portfolio-api.service
 Requires=portfolio-api.service
 
 [Container]
 ContainerName=portfolio-web
-Image=localhost/christian-portfolio-web:latest
+Image=localhost/portfolio-web:latest
 Pod=portfolio.pod
 
 [Service]

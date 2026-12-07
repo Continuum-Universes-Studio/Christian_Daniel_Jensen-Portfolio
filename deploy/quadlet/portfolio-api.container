@@ -5,9 +5,9 @@ Requires=portfolio-db.service
 
 [Container]
 ContainerName=portfolio-api
-Image=localhost/christian-portfolio-api:latest
+Image=localhost/portfolio-api:latest
 Pod=portfolio.pod
-EnvironmentFile=/etc/secrets.d/christian-portfolio/portfolio.env
+EnvironmentFile=/etc/secrets.d/portfolio/portfolio.env
 
 [Service]
 Restart=always

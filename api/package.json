@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "setup": "tsx src/setup.ts",
+    "reset-admin": "node dist/resetAdmin.js",
     "start": "tsx src/index.ts"
   },
   "dependencies": {

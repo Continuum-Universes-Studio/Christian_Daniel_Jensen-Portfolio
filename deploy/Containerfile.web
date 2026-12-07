@@ -1,23 +1,31 @@
 FROM registry.opensuse.org/opensuse/tumbleweed:latest AS build
 RUN zypper --non-interactive refresh \
-    && zypper --non-interactive install --no-recommends nodejs22 npm22 ca-certificates \
+    && zypper --non-interactive install --no-recommends nodejs24 npm24 ca-certificates \
     && zypper clean --all \
-    && ln -s /usr/bin/node22 /usr/local/bin/node \
-    && ln -s /usr/bin/npm22 /usr/local/bin/npm \
-    && ln -s /usr/bin/npx22 /usr/local/bin/npx \
+    && ln -s /usr/bin/node24 /usr/local/bin/node \
+    && ln -s /usr/bin/npm24 /usr/local/bin/npm \
+    && ln -s /usr/bin/npx24 /usr/local/bin/npx \
     && node --version \
     && npm --version
-WORKDIR /app
+WORKDIR /workspace/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ ./
+COPY admin/ /workspace/admin/
+COPY assets/ /workspace/frontend/public/assets/
+RUN ln -s /workspace/frontend/node_modules /workspace/node_modules
 RUN npm run build
 
 FROM registry.opensuse.org/opensuse/tumbleweed:latest
 RUN zypper --non-interactive refresh \
-    && zypper --non-interactive install --no-recommends nginx ca-certificates \
-    && zypper clean --all
-COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/dist /usr/share/nginx/html
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+    && zypper --non-interactive install --no-recommends nodejs24 ca-certificates \
+    && zypper clean --all \
+    && ln -s /usr/bin/node24 /usr/local/bin/node \
+    && node --version
+WORKDIR /app
+COPY --from=build /workspace/frontend/dist ./dist
+COPY deploy/static-server.mjs ./static-server.mjs
+ENV NODE_ENV=production PORT=5174
+USER 10001:10001
+EXPOSE 5174
+CMD ["node", "static-server.mjs"]

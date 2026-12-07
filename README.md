@@ -6,14 +6,16 @@ Content is kept as published on the original site. This repo only changes presen
 
 ## Run as containers with Podman Quadlet
 
-The container setup runs the Vite-built site, API, and PostgreSQL in one Podman pod. The frontend and API images use openSUSE Tumbleweed; PostgreSQL uses its upstream image. The web service is published on `127.0.0.1:5174` and the API on `127.0.0.1:8182`, both for a host reverse proxy such as Apache. The database volume persists across restarts and image updates.
+The Podman pod runs the frontend, API, and PostgreSQL. The frontend serves the Vite-built static files on `127.0.0.1:5174`; the API is published on `127.0.0.1:8182`. Apache can reverse proxy public traffic to these local ports. The frontend container uses Node's built-in HTTP server; it does not install Nginx. The database volume persists across restarts and image updates.
 
-Build the two local images from the repository root:
+Build the API and frontend images from the repository root:
 
 ```bash
 podman build -t localhost/portfolio-api:latest -f deploy/Containerfile.api .
 podman build -t localhost/portfolio-web:latest -f deploy/Containerfile.web .
 ```
+
+Configure Apache to proxy `/api/` to `http://127.0.0.1:8182/` and other requests to `http://127.0.0.1:5174/`. The API proxy target omits `/api/` so Apache strips that prefix when forwarding requests.
 
 Prepare the user service configuration and credentials:
 
@@ -33,15 +35,25 @@ systemctl --user daemon-reload
 systemctl --user start portfolio-web.service
 ```
 
-On first run, initialize the schema and seed the default content:
+On startup, the API creates any missing tables, seeds initial content, and creates the first admin account. If you already have a running API image that predates automatic setup, initialize its database once:
 
 ```bash
-podman exec portfolio-api node dist/setup.js
+sudo podman exec portfolio-api node dist/setup.js
 ```
 
-Open `http://localhost:5174`. The admin desk is at `/admin`. To start the pod automatically at user login, enable lingering for your account with `loginctl enable-linger "$USER"`.
+The admin credentials in the environment file are used only when the first account is created. If you changed them after setup and can no longer log in, rebuild and restart the API, then reset the stored account to the current environment values:
 
-To update, rebuild the images, then restart the web unit:
+```bash
+podman build -t localhost/portfolio-api:latest -f deploy/Containerfile.api .
+systemctl --user restart portfolio-api.service
+podman exec portfolio-api npm run reset-admin
+```
+
+This updates the single existing account and clears its active sessions. It stops if the database contains more than one user.
+
+Open the site through its Apache virtual host. The admin desk is at `/admin`. To start the pod automatically at user login, enable lingering for your account with `loginctl enable-linger "$USER"`.
+
+To update, rebuild both images and restart their services:
 
 ```bash
 podman build -t localhost/portfolio-api:latest -f deploy/Containerfile.api .

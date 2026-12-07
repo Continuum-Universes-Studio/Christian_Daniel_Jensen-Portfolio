@@ -7,7 +7,7 @@ Requires=portfolio-pod.service
 ContainerName=portfolio-db
 Image=docker.io/library/postgres:17-alpine
 Pod=portfolio.pod
-EnvironmentFile=/etc/secrets.d/christian-portfolio/portfolio.env
+EnvironmentFile=/etc/secrets.d/portfolio/portfolio.env
 Volume=/srv/containers/data/christian-portfolio/postgres:/var/lib/postgresql/data:Z
 
 [Service]
